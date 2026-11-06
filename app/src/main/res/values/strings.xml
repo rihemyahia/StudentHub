@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Spoonful</string>
+    <string name="login_logo_desc">Logo de l’application</string>
+    <string name="login_welcome">Bon retour parmi nous</string>
+    <string name="login_subtitle"></string>
+    <string name="login_card_title">Connexion</string>
+    <string name="login_email_label">Adresse e-mail</string>
+    <string name="login_password_label">Mot de passe</string>
+    <string name="login_forgot">Mot de passe oublié ?</string>
+    <string name="login_button">Se connecter</string>
+    <string name="login_new_here">Nouveau ici ?</string>
+    <string name="login_create_account">Créer un compte</string>
+    <string name="login_footer"></string>
+</resources>

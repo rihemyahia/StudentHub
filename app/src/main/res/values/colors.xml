@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- StudentHub palette -->
+    <color name="sh_primary">#3949AB</color>       <!-- indigo -->
+    <color name="sh_primary_dark">#283593</color>  <!-- indigo foncé -->
+    <color name="sh_accent">#FF9800</color>        <!-- ambre -->
+    <color name="sh_surface">#F5F7FB</color>       <!-- fond -->
+    <color name="sh_card">#FFFFFF</color>          <!-- carte -->
+    <color name="sh_ink">#1A1C2E</color>           <!-- texte principal -->
+    <color name="sh_ink_soft">#5A5F7D</color>      <!-- texte secondaire -->
+    <color name="sh_divider">#E3E7F0</color>       <!-- séparateur --></resources>
