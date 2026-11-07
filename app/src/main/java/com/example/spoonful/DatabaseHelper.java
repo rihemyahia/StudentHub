@@ -10,7 +10,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String DB_NAME = "gestion_comptes.db";
     public static final int DB_VERSION = 1;
 
-    // Table + colonnes (conformes au TP et à la classe User)
     public static final String TABLE_USERS = "users";
     public static final String COL_ID       = "id";
     public static final String COL_NOM      = "nom";

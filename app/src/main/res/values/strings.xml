@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Spoonful</string>
-    <string name="login_logo_desc">Logo de l’application</string>
+    <!-- Application -->
+    <string name="app_name">StudentHub</string>
+    <string name="app_tagline">StudentHub</string>
+
+    <!-- Login -->
+    <string name="login_logo_desc">Logo de l\'application</string>
     <string name="login_welcome">Bon retour parmi nous</string>
-    <string name="login_subtitle"></string>
+    <string name="login_subtitle">Connectez-vous pour continuer</string>
     <string name="login_card_title">Connexion</string>
     <string name="login_email_label">Adresse e-mail</string>
     <string name="login_password_label">Mot de passe</string>
@@ -11,5 +15,34 @@
     <string name="login_button">Se connecter</string>
     <string name="login_new_here">Nouveau ici ?</string>
     <string name="login_create_account">Créer un compte</string>
-    <string name="login_footer"></string>
+    <string name="login_footer">StudentHub — Organisez votre vie universitaire</string>
+
+    <!-- Register -->
+    <string name="register_title">Créer un compte</string>
+    <string name="register_nom_label">Nom</string>
+    <string name="register_prenom_label">Prénom</string>
+    <string name="register_confirm_label">Confirmer le mot de passe</string>
+    <string name="register_button">S\'inscrire</string>
+    <string name="register_already_account">J\'ai déjà un compte</string>
+
+    <!-- Home -->
+    <string name="home_bienvenue">Bienvenue, %1$s !</string>
+    <string name="home_mes_matieres">Mes matières</string>
+    <string name="home_mes_taches">Mes tâches</string>
+    <string name="home_prochaines_echeances">Prochaines échéances</string>
+    <string name="home_exercice">• Exercice 3 — Maths (à faire)&#10;• Rapport TP — Informatique (en cours)&#10;• Lecture — Physique ()</string>
+    <string name="home_se_deconnecter">Se déconnecter</string>
+<string name="home_echeance_content">15/11 — Examen Maths&#10;• 20/11 — Remise rapport TP&#10;• 25/11 — Contrôle Physique</string>
+    <string name="home_subjects_content">• Mathématiques&#10;• Physique&#10;• Informatique</string>
+    <!-- Messages / Toasts -->
+    <string name="msg_champs_vides">Veuillez remplir tous les champs</string>
+    <string name="msg_email_invalide">Adresse e-mail invalide</string>
+    <string name="msg_email_existe">Cet e-mail est déjà utilisé</string>
+    <string name="msg_mdp_different">Les mots de passe ne correspondent pas</string>
+    <string name="msg_inscription_ok">Inscription réussie.</string>
+    <string name="msg_inscription_ko">Échec de l\'ajout d\'un utilisateur</string>
+    <string name="msg_connexion_ok">Connexion réussie.</string>
+    <string name="msg_connexion_ko">E-mail ou mot de passe incorrect.</string>
+    <string name="msg_email_inconnu">Aucun compte ne correspond à cet e-mail.</string>
+
 </resources>

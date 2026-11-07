@@ -41,7 +41,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:text="Bienvenue !"
+                    android:text=""
                     android:textColor="#FFFFFF"
                     android:textSize="26sp"
                     android:textStyle="bold" />
@@ -81,7 +81,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="📚  Mes matières"
+                android:text="@string/home_mes_matieres"
                 android:textColor="@color/sh_ink"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -91,7 +91,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="4dp"
-                android:text="• Mathématiques&#10;• Physique&#10;• Informatique"
+                android:text="@string/home_subjects_content"
                 android:lineSpacingExtra="4dp"
                 android:textColor="@color/sh_ink_soft"
                 android:textSize="15sp" />
@@ -106,7 +106,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="✅  Mes tâches"
+                android:text="@string/home_mes_taches"
                 android:textColor="@color/sh_ink"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -116,7 +116,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="4dp"
-                android:text="• Exercice 3 — Maths (à faire)&#10;• Rapport TP — Informatique (en cours)&#10;• Lecture — Physique (terminé)"
+                android:text="@string/home_exercice"
                 android:lineSpacingExtra="4dp"
                 android:textColor="@color/sh_ink_soft"
                 android:textSize="15sp" />
@@ -131,7 +131,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="⏰  Prochaines échéances"
+                android:text="@string/home_prochaines_echeances"
                 android:textColor="@color/sh_ink"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -140,7 +140,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="• 15/11 — Examen Maths&#10;• 20/11 — Remise rapport TP&#10;• 25/11 — Contrôle Physique"
+                android:text="@string/home_echeance_content"
                 android:lineSpacingExtra="4dp"
                 android:textColor="@color/sh_ink_soft"
                 android:textSize="15sp" />
@@ -157,7 +157,7 @@
             android:layout_marginBottom="32dp"
             android:insetTop="0dp"
             android:insetBottom="0dp"
-            android:text="Se déconnecter"
+            android:text="@string/home_se_deconnecter"
             android:textAllCaps="false"
             android:textColor="@color/sh_primary"
             android:textSize="16sp"

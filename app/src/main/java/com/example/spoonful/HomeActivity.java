@@ -27,7 +27,7 @@ public class HomeActivity extends AppCompatActivity {
         String email  = getIntent().getStringExtra("email");
 
         // 3. Remplir les vues
-        tvWelcome.setText("Bienvenue, " + prenom + " !");
+        tvWelcome.setText(getString(R.string.home_bienvenue, prenom));
         tvEmail.setText(email);
 
         btnLogout.setOnClickListener(v -> {

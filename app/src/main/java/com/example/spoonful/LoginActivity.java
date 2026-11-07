@@ -34,16 +34,16 @@ public class LoginActivity extends AppCompatActivity {
             }
 User user=userPersistant.findByEmail(email);
             if(user==null){
-                Toast.makeText(this,"E-mail ou mot de passe incorrect.",Toast.LENGTH_SHORT).show();
+                Toast.makeText(this,R.string.msg_email_inconnu,Toast.LENGTH_SHORT).show();
                 return;
             }
 if(!user.getPassword().equals(password)){
-    Toast.makeText(this,"E-mail ou mot de passe incorrect.",Toast.LENGTH_SHORT).show();
+    Toast.makeText(this,R.string.msg_connexion_ko,Toast.LENGTH_SHORT).show();
     return;
 
 }
 
-            Toast.makeText(this, "Connexion réussie.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.msg_connexion_ok, Toast.LENGTH_SHORT).show();
 
             Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
             intent.putExtra("prenom", user.getPrenom());
