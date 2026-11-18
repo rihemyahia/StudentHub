@@ -32,7 +32,7 @@ btnSubjects=findViewById(R.id.btnSubjects);
         tvWelcome.setText(getString(R.string.home_bienvenue, prenom));
         tvEmail.setText(email);
         btnSubjects.setOnClickListener(v -> {
-            Intent intent = new Intent(HomeActivity.this, AddSubjectActivity.class);
+            Intent intent = new Intent(HomeActivity.this, SubjectsActivity.class);
             intent.putExtra("user_id", userId);
             startActivity(intent);
         });
