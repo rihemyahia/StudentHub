@@ -17,13 +17,13 @@ public class SubjectsPersistant {
     }
 
     public Subjects findById(int id) {
-        Subjects s=null;
+        Subjects s = null;
         SQLiteDatabase db = dbHelper.getReadableDatabase();
         String sql = "SELECT * FROM " + DatabaseHelper.TABLE_SUBJECTS +
                 " WHERE " + DatabaseHelper.COL_SUBJECTS_ID + "=?";
         Cursor cursor = db.rawQuery(sql, new String[]{String.valueOf(id)});
         if (cursor.moveToFirst()) {
-             s = new Subjects(
+            s = new Subjects(
                     cursor.getInt(0),
                     cursor.getString(1),
                     cursor.getString(2),
@@ -32,45 +32,46 @@ public class SubjectsPersistant {
                     cursor.getInt(5)
             );
         }
-return s;
+        cursor.close();
+        db.close();
+        return s;
     }
 
-public void supprimer(int id,int userId) {
-    SQLiteDatabase db = dbHelper.getWritableDatabase();
-    String sql = "DELETE FROM " + DatabaseHelper.TABLE_SUBJECTS +
-            " WHERE " + DatabaseHelper.COL_SUBJECTS_ID + "=? AND " +
-            DatabaseHelper.COL_USER_ID + "=?";
+    public void supprimer(int id, int userId) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        String sql = "DELETE FROM " + DatabaseHelper.TABLE_SUBJECTS +
+                " WHERE " + DatabaseHelper.COL_SUBJECTS_ID + "=? AND " +
+                DatabaseHelper.COL_USER_ID + "=?";
 
-    db.execSQL(sql, new String[]{
-            String.valueOf(id),
-            String.valueOf(userId)
-    });
+        db.execSQL(sql, new String[]{
+                String.valueOf(id),
+                String.valueOf(userId)
+        });
+        db.close();
+    }
 
+    public void modifier(Subjects s, int userId) {
+        String sql = "UPDATE " + DatabaseHelper.TABLE_SUBJECTS +
+                " SET " + DatabaseHelper.COL_NAME + "=?, " +
+                DatabaseHelper.COL_CODE + "=?, " +
+                DatabaseHelper.COL_TEACHER + "=?, " +
+                DatabaseHelper.COL_DESCRIPTION + "=? WHERE " +
+                DatabaseHelper.COL_SUBJECTS_ID + "=? AND " +
+                DatabaseHelper.COL_USER_ID + "=?";
 
-}
-public void modifier(Subjects s,int userId) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
 
-    String sql = "UPDATE " + DatabaseHelper.TABLE_SUBJECTS +
-            " SET " + DatabaseHelper.COL_NAME + "=?, " +
-            DatabaseHelper.COL_DESCRIPTION + "=?, " +
-            DatabaseHelper.COL_CODE + "=?, " +
-            DatabaseHelper.COL_TEACHER + "=? WHERE " +
-            DatabaseHelper.COL_SUBJECTS_ID + "=? AND " +
-            DatabaseHelper.COL_USER_ID + "=?";
+        db.execSQL(sql, new String[]{
+                s.getName(),
+                s.getCode(),
+                s.getTeacher(),
+                s.getDescription(),
+                String.valueOf(s.getId()),
+                String.valueOf(userId)
+        });
 
-    SQLiteDatabase db = dbHelper.getWritableDatabase();
-
-    db.execSQL(sql, new String[]{
-            s.getName(),
-            s.getDescription(),
-            s.getCode(),
-            s.getTeacher(),
-            String.valueOf(s.getId()),
-            String.valueOf(userId)
-    });
-
-    db.close();
-}
+        db.close();
+    }
     public long ajouterSubjects(Subjects s) {
         ContentValues cv = new ContentValues();
         cv.put(DatabaseHelper.COL_NAME, s.getName());
@@ -103,12 +104,11 @@ public void modifier(Subjects s,int userId) {
                     cursor.getString(3),
                     cursor.getString(4),
                     cursor.getInt(5)
-
-
             );
             subjects.add(s);
-
         }
+        cursor.close();
+        db.close();
 
         return subjects;
     }

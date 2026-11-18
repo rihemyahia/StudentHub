@@ -1,6 +1,7 @@
 
 package com.example.spoonful;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
 import android.widget.Button;
@@ -45,7 +46,17 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         btnDeleteSubject.setOnClickListener(v -> supprimerSubject());
 
         btnEditSubject.setOnClickListener(v -> {
-modifierSubject();        });
+            Intent intent = new Intent(SubjectDetailsActivity.this, EditSubjectActivity.class);
+            intent.putExtra("subject_id", subjectId);
+            intent.putExtra("user_id", userId);
+            startActivity(intent);
+        });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        afficherDetails(subjectId, userId);
     }
 
     private void afficherDetails(int subjectId, int userId) {
@@ -69,16 +80,6 @@ modifierSubject();        });
                 Toast.LENGTH_SHORT).show();
         finish();
     }
-    private void modifierSubject() {
-
-Subjects s = subjectsPersistant.findById(subjectId);
-                    subjectsPersistant.modifier(s, userId);
-
-                    Toast.makeText(this, "Matière modifié avec succès",
-                            Toast.LENGTH_SHORT).show();
-
-                    finish();
-               }
 
     private void supprimerSubject() {
 
