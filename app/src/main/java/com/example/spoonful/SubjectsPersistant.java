@@ -5,6 +5,9 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class SubjectsPersistant {
 
     private final DatabaseHelper dbHelper;
@@ -13,63 +16,81 @@ public class SubjectsPersistant {
         dbHelper = new DatabaseHelper(contexte);
     }
 
-    public User findByEmail(String email) {
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
+public void supprimer(int id,int userId) {
+    SQLiteDatabase db = dbHelper.getWritableDatabase();
+    String sql = "DELETE FROM " + DatabaseHelper.TABLE_SUBJECTS +
+            " WHERE " + DatabaseHelper.COL_SUBJECTS_ID + "=? AND " +
+            DatabaseHelper.COL_USER_ID + "=?";
 
-        Cursor cursor = db.rawQuery(
-                "SELECT nom, prenom, email, password FROM " + DatabaseHelper.TABLE_USERS +
-                        " WHERE " + DatabaseHelper.COL_EMAIL + " = ? LIMIT 1",
-                new String[]{ email }
-        );
-
-        User user = null;
-        if (cursor.moveToFirst()) {
-            user = new User(
-                    cursor.getString(0),
-                    cursor.getString(1),
-                    cursor.getString(2),
-                    cursor.getString(3)
-            );
-        }
-
-        cursor.close();
-        db.close();
-        return user;
-    }
+    db.execSQL(sql, new String[]{
+            String.valueOf(id),
+            String.valueOf(userId)
+    });
 
 
-    public long ajouterUser(User user) {
+}
+public void modifier(Subjects s,int userId) {
+
+    String sql = "UPDATE " + DatabaseHelper.TABLE_SUBJECTS +
+            " SET " + DatabaseHelper.COL_NAME + "=?, " +
+            DatabaseHelper.COL_DESCRIPTION + "=?, " +
+            DatabaseHelper.COL_CODE + "=?, " +
+            DatabaseHelper.COL_TEACHER + "=? WHERE " +
+            DatabaseHelper.COL_SUBJECTS_ID + "=? AND " +
+            DatabaseHelper.COL_USER_ID + "=?";
+
+    SQLiteDatabase db = dbHelper.getWritableDatabase();
+
+    db.execSQL(sql, new String[]{
+            s.getName(),
+            s.getDescription(),
+            s.getCode(),
+            s.getTeacher(),
+            String.valueOf(s.getId()),
+            String.valueOf(userId)
+    });
+
+    db.close();
+}
+    public long ajouterSubjects(Subjects s) {
         ContentValues cv = new ContentValues();
-        cv.put(DatabaseHelper.COL_NOM, user.getNom());
-        cv.put(DatabaseHelper.COL_PRENOM, user.getPrenom());
-        cv.put(DatabaseHelper.COL_EMAIL, user.getEmail());
-        cv.put(DatabaseHelper.COL_PASSWORD, user.getPassword());
+        cv.put(DatabaseHelper.COL_NAME, s.getName());
+        cv.put(DatabaseHelper.COL_DESCRIPTION, s.getDescription());
+        cv.put(DatabaseHelper.COL_CODE, s.getCode());
+        cv.put(DatabaseHelper.COL_TEACHER, s.getTeacher());
+        cv.put(DatabaseHelper.COL_USER_ID, s.getUserId());
+
 
         SQLiteDatabase db = dbHelper.getWritableDatabase();
-        long id = db.insert(DatabaseHelper.TABLE_USERS, null, cv);
+        long id = db.insert(DatabaseHelper.TABLE_SUBJECTS, null, cv);
         db.close();
         return id;
     }
 
 
+    public ArrayList<Subjects> getAll(int userId) {
 
-    public boolean emailExiste(String email) {
+        ArrayList<Subjects> subjects = new ArrayList<>();
 
-        SQLiteDatabase db=dbHelper.getReadableDatabase();
-        Cursor cursor=db.rawQuery(
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        String sql = "select * from " + DatabaseHelper.TABLE_SUBJECTS + " where " + DatabaseHelper.COL_USER_ID + "=?";
 
-"select 1 from "+DatabaseHelper.TABLE_USERS+" where "+DatabaseHelper.COL_EMAIL+"=? Limit 1", new String[]{ email}
-        );
-        boolean exists=cursor.moveToFirst();
-        db.close();
-        cursor.close();       return exists;
+        Cursor cursor = db.rawQuery(sql, new String[]{String.valueOf(userId)});
+        while (cursor.moveToNext()) {
+            Subjects s = new Subjects(
+                    cursor.getInt(0),
+                    cursor.getString(1),
+                    cursor.getString(2),
+                    cursor.getString(3),
+                    cursor.getString(4),
+                    cursor.getInt(5)
 
 
+            );
+            subjects.add(s);
 
+        }
 
+        return subjects;
     }
-
-
-
-
 }
