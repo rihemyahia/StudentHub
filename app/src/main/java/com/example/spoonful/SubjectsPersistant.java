@@ -16,6 +16,25 @@ public class SubjectsPersistant {
         dbHelper = new DatabaseHelper(contexte);
     }
 
+    public Subjects findById(int id) {
+        Subjects s=null;
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        String sql = "SELECT * FROM " + DatabaseHelper.TABLE_SUBJECTS +
+                " WHERE " + DatabaseHelper.COL_SUBJECTS_ID + "=?";
+        Cursor cursor = db.rawQuery(sql, new String[]{String.valueOf(id)});
+        if (cursor.moveToFirst()) {
+             s = new Subjects(
+                    cursor.getInt(0),
+                    cursor.getString(1),
+                    cursor.getString(2),
+                    cursor.getString(3),
+                    cursor.getString(4),
+                    cursor.getInt(5)
+            );
+        }
+return s;
+    }
+
 public void supprimer(int id,int userId) {
     SQLiteDatabase db = dbHelper.getWritableDatabase();
     String sql = "DELETE FROM " + DatabaseHelper.TABLE_SUBJECTS +

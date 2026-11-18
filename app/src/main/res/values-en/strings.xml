@@ -3,7 +3,12 @@
     <!-- Application -->
     <string name="app_name">StudentHub</string>
     <string name="app_tagline">StudentHub</string>
-
+    <string name="subject_details_title">Subject Details</string>
+    <string name="subject_back">Back</string>
+    <string name="subject_code_label">Code: %1$s</string>
+    <string name="subject_teacher_label">Teacher: %1$s</string>
+    <string name="subject_description_label">Description: %1$s</string>
+    <string name="subject_not_found">Subject not found</string>
     <!-- Login -->
     <string name="login_logo_desc">Application logo</string>
     <string name="login_welcome">Welcome back</string>

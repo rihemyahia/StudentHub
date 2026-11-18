@@ -1,6 +1,7 @@
 
 package com.example.spoonful;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -52,6 +53,18 @@ public class SubjectsAdapter extends RecyclerView.Adapter<SubjectsAdapter.Subjec
         holder.tvCode.setText(subject.getCode());
         holder.tvTeacher.setText(subject.getTeacher());
         holder.tvDescription.setText(subject.getDescription());
+    holder.itemView.setOnClickListener(v->{
+        Intent intent = new Intent(holder.itemView.getContext(), SubjectDetailsActivity.class);
+        intent.putExtra("subject_id", subject.getId());
+        intent.putExtra("user_id", subject.getUserId());
+        v.getContext().startActivity(intent);
+
+
+
+
+    });
+
+
     }
 
     @Override

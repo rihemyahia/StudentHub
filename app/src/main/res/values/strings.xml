@@ -16,7 +16,12 @@
     <string name="login_new_here">Nouveau ici ?</string>
     <string name="login_create_account">Créer un compte</string>
     <string name="login_footer">StudentHub — Organisez votre vie universitaire</string>
-
+    <string name="subject_details_title">Détails de la matière</string>
+    <string name="subject_back">Retour</string>
+    <string name="subject_code_label">Code : %1$s</string>
+    <string name="subject_teacher_label">Enseignant : %1$s</string>
+    <string name="subject_description_label">Description : %1$s</string>
+    <string name="subject_not_found">Matière introuvable</string>
     <!-- Register -->
     <string name="register_title">Créer un compte</string>
     <string name="register_nom_label">Nom</string>
