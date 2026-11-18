@@ -11,17 +11,19 @@ import androidx.appcompat.app.AppCompatActivity;
 public class HomeActivity extends AppCompatActivity {
 
     private TextView tvEmail, tvWelcome;
-    private Button btnLogout;
+    private Button btnLogout,btnSubjects;
+    private int userId;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
-
+btnSubjects=findViewById(R.id.btnSubjects);
         tvWelcome = findViewById(R.id.tvWelcome);
         tvEmail   = findViewById(R.id.tvEmail);
         btnLogout = findViewById(R.id.btnLogout);
-
+        userId = getIntent().getIntExtra("user_id", -1);
         // 2. Récupérer les extras
         String prenom = getIntent().getStringExtra("prenom");
         String email  = getIntent().getStringExtra("email");
@@ -29,6 +31,11 @@ public class HomeActivity extends AppCompatActivity {
         // 3. Remplir les vues
         tvWelcome.setText(getString(R.string.home_bienvenue, prenom));
         tvEmail.setText(email);
+        btnSubjects.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeActivity.this, AddSubjectActivity.class);
+            intent.putExtra("user_id", userId);
+            startActivity(intent);
+        });
 
         btnLogout.setOnClickListener(v -> {
             Intent intent = new Intent(HomeActivity.this, LoginActivity.class);

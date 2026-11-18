@@ -16,7 +16,7 @@
     <string name="login_new_here">New here?</string>
     <string name="login_create_account">Create an account</string>
     <string name="login_footer">StudentHub — Organize your university life</string>
-
+    <string name="home_manage_subjects">Manage my subjects</string>
     <!-- Register -->
     <string name="register_title">Create an account</string>
     <string name="register_nom_label">Last name</string>

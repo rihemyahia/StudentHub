@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- ───────── HEADER ───────── -->
+        <!-- HEADER -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -63,10 +63,11 @@
                     android:textSize="14sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.15" />
+
             </LinearLayout>
         </FrameLayout>
 
-        <!-- ───────── CONTENU (chevauche le header) ───────── -->
+        <!-- MAIN CONTENT -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -77,63 +78,73 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- Section Mes matières -->
+            <!-- MES MATIERES -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/home_mes_matieres"
                 android:textColor="@color/sh_ink"
-                android:textSize="18sp"
+                android:textSize="20sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:layout_marginBottom="4dp"
+                android:layout_marginBottom="16dp"
                 android:text="@string/home_subjects_content"
                 android:lineSpacingExtra="4dp"
                 android:textColor="@color/sh_ink_soft"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSubjects"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="@string/home_manage_subjects"
+                android:textAllCaps="false"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:cornerRadius="14dp"
+                app:backgroundTint="@color/sh_primary" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:layout_marginVertical="14dp"
+                android:layout_marginVertical="20dp"
                 android:background="@color/sh_divider" />
 
-            <!-- Section Mes tâches -->
+            <!-- MES TACHES -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/home_mes_taches"
                 android:textColor="@color/sh_ink"
-                android:textSize="18sp"
+                android:textSize="20sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:layout_marginBottom="4dp"
                 android:text="@string/home_exercice"
                 android:lineSpacingExtra="4dp"
                 android:textColor="@color/sh_ink_soft"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:layout_marginVertical="14dp"
+                android:layout_marginVertical="20dp"
                 android:background="@color/sh_divider" />
 
-            <!-- Section Prochaines échéances -->
+            <!-- PROCHAINES ECHEANCES -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/home_prochaines_echeances"
                 android:textColor="@color/sh_ink"
-                android:textSize="18sp"
+                android:textSize="20sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -143,10 +154,11 @@
                 android:text="@string/home_echeance_content"
                 android:lineSpacingExtra="4dp"
                 android:textColor="@color/sh_ink_soft"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
+
         </LinearLayout>
 
-        <!-- ───────── LOGOUT ───────── -->
+        <!-- LOGOUT -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogout"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -167,4 +179,5 @@
             app:strokeWidth="2dp" />
 
     </LinearLayout>
+
 </ScrollView>

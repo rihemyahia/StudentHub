@@ -47,6 +47,8 @@ if(!user.getPassword().equals(password)){
 
             Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
             intent.putExtra("prenom", user.getPrenom());
+            intent.putExtra("user_id", user.getId());
+
             intent.putExtra("email",  user.getEmail());
             startActivity(intent);
             finish();

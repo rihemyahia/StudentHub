@@ -60,9 +60,10 @@ public class UserPersistant {
 
 "select 1 from "+DatabaseHelper.TABLE_USERS+" where "+DatabaseHelper.COL_EMAIL+"=? Limit 1", new String[]{ email}
         );
-        boolean exists=cursor.moveToFirst();
+        boolean exists = cursor.moveToFirst();
+        cursor.close();
         db.close();
-        cursor.close();       return exists;
+        return exists;
 
 
 

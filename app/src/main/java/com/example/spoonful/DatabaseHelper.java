@@ -59,20 +59,15 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_SUBJECTS);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
+        onCreate(db);
+    }
 
-        if (oldVersion < 2) {
-
-            String sqlSubjects = "CREATE TABLE " + TABLE_SUBJECTS + " (" +
-                    COL_SUBJECTS_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                    COL_NAME + " TEXT NOT NULL, " +
-                    COL_CODE + " TEXT NOT NULL, " +
-                    COL_TEACHER + " TEXT, " +
-                    COL_DESCRIPTION + " TEXT, " +
-                    COL_USER_ID + " INTEGER NOT NULL, " +
-                    "FOREIGN KEY(" + COL_USER_ID + ") REFERENCES " +
-                    TABLE_USERS + "(" + COL_ID + "))";
-
-            db.execSQL(sqlSubjects);
-        }
+    @Override
+    public void onDowngrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_SUBJECTS);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
+        onCreate(db);
     }
 }

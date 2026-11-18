@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6FB"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="My Subjects"
+            android:textColor="#26356B"
+            android:textSize="28sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add a new subject to your academic space"
+            android:textColor="#8991A5"
+            android:textSize="14sp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="28dp"/>
+
+        <!-- Form Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_subject_card"
+            android:padding="20dp"
+            android:elevation="3dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Subject information"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#26356B"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- Subject Name -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Subject name"
+                android:textColor="#414B64"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:layout_marginBottom="7dp"/>
+
+            <EditText
+                android:id="@+id/etSubjectName"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="e.g. Mobile Development"
+                android:background="@drawable/bg_subject_input"
+                android:padding="14dp"
+                android:textSize="14sp"
+                android:inputType="textCapSentences"/>
+
+            <!-- Subject Code -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Subject code"
+                android:textColor="#414B64"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="7dp"/>
+
+            <EditText
+                android:id="@+id/etSubjectCode"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="e.g. DEV-MOB"
+                android:background="@drawable/bg_subject_input"
+                android:padding="14dp"
+                android:textSize="14sp"
+                android:inputType="textCapCharacters"/>
+
+            <!-- Teacher -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Teacher"
+                android:textColor="#414B64"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="7dp"/>
+
+            <EditText
+                android:id="@+id/etTeacher"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Teacher's name"
+                android:background="@drawable/bg_subject_input"
+                android:padding="14dp"
+                android:textSize="14sp"
+                android:inputType="textCapWords"/>
+
+            <!-- Description -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Description"
+                android:textColor="#414B64"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="7dp"/>
+
+            <EditText
+                android:id="@+id/etDescription"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:hint="Write something about this subject..."
+                android:gravity="top"
+                android:background="@drawable/bg_subject_input"
+                android:padding="14dp"
+                android:textSize="14sp"
+                android:inputType="textMultiLine|textCapSentences"/>
+
+            <!-- Add Button -->
+            <Button
+                android:id="@+id/btnAddSubject"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="26dp"
+                android:text="Add Subject"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:backgroundTint="#5367D5"
+                android:stateListAnimator="@null"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>
