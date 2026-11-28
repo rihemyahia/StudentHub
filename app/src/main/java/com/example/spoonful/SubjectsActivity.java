@@ -16,7 +16,8 @@ import java.util.ArrayList;
 public class SubjectsActivity extends AppCompatActivity {
 
     private RecyclerView rvSubjects;
-    private TextView tvEmpty;
+    private View tvEmpty;
+    private TextView tvCount;
     private Button btnAddSubject;
 
     private SubjectsPersistant subjectsPersistant;
@@ -32,6 +33,7 @@ public class SubjectsActivity extends AppCompatActivity {
 
         rvSubjects = findViewById(R.id.rvSubjects);
         tvEmpty = findViewById(R.id.tvEmpty);
+        tvCount = findViewById(R.id.tvCount);
         btnAddSubject = findViewById(R.id.btnAddSubject);
 
         userId = getIntent().getIntExtra("user_id", -1);
@@ -56,6 +58,10 @@ public class SubjectsActivity extends AppCompatActivity {
     private void afficherSubjects() {
 
         subjectsList = subjectsPersistant.getAll(userId);
+
+        if (tvCount != null) {
+            tvCount.setText(String.valueOf(subjectsList.size()));
+        }
 
         if (subjectsList.isEmpty()) {
             tvEmpty.setVisibility(View.VISIBLE);

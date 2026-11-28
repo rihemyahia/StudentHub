@@ -1,51 +1,150 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="20dp"
-    android:background="#F5F6FA">
+    android:background="#F3F5FC"
+    android:fillViewport="true">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Modifier une matière"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:textColor="#26345C"
-        android:layout_marginBottom="20dp"/>
+        android:orientation="vertical"
+        android:padding="24dp">
 
-    <EditText
-        android:id="@+id/etSubjectName"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Nom de la matière"/>
+        <!-- Header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Modifier une matière"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#26345C" />
 
-    <EditText
-        android:id="@+id/etSubjectCode"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Code de la matière"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mettez à jour les informations de votre matière."
+            android:textSize="14sp"
+            android:textColor="#858DA5"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="24dp"/>
 
-    <EditText
-        android:id="@+id/etTeacher"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Enseignant"/>
+        <!-- Form Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="@drawable/bg_subject_card"
+            android:elevation="4dp">
 
-    <EditText
-        android:id="@+id/etDescription"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Description"
-        android:minLines="3"
-        android:gravity="top"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Informations de la matière"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="#26345C"
+                android:layout_marginBottom="18dp"/>
 
-    <Button
-        android:id="@+id/btnSaveSubject"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Enregistrer les modifications"
-        android:layout_marginTop="20dp"/>
+            <!-- Name -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nom de la matière"
+                android:textColor="#5367D5"
+                android:textStyle="bold"
+                android:textSize="14sp"/>
 
-</LinearLayout>
+            <EditText
+                android:id="@+id/etSubjectName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Ex: Programmation Android"
+                android:singleLine="true"
+                android:padding="14dp"
+                android:backgroundTint="#B8C2E8"
+                android:textColor="#26345C"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Code -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Code de la matière"
+                android:textColor="#5367D5"
+                android:textStyle="bold"
+                android:textSize="14sp"/>
+
+            <EditText
+                android:id="@+id/etSubjectCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Ex: AND101"
+                android:singleLine="true"
+                android:padding="14dp"
+                android:backgroundTint="#B8C2E8"
+                android:textColor="#26345C"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Teacher -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Enseignant"
+                android:textColor="#5367D5"
+                android:textStyle="bold"
+                android:textSize="14sp"/>
+
+            <EditText
+                android:id="@+id/etTeacher"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Nom de l'enseignant"
+                android:singleLine="true"
+                android:padding="14dp"
+                android:backgroundTint="#B8C2E8"
+                android:textColor="#26345C"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Description -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Description"
+                android:textColor="#5367D5"
+                android:textStyle="bold"
+                android:textSize="14sp"/>
+
+            <EditText
+                android:id="@+id/etDescription"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:hint="Description de la matière..."
+                android:gravity="top"
+                android:padding="14dp"
+                android:backgroundTint="#B8C2E8"
+                android:textColor="#26345C"
+                android:layout_marginTop="5dp"/>
+
+        </LinearLayout>
+
+        <!-- Save Button -->
+        <Button
+            android:id="@+id/btnSaveSubject"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Enregistrer les modifications"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#5367D5"
+            android:layout_marginTop="24dp"
+            android:elevation="3dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

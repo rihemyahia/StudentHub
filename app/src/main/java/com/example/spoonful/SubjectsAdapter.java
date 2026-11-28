@@ -49,22 +49,25 @@ public class SubjectsAdapter extends RecyclerView.Adapter<SubjectsAdapter.Subjec
 
         Subjects subject = subjectsList.get(position);
 
-        holder.tvName.setText(subject.getName());
-        holder.tvCode.setText(subject.getCode());
-        holder.tvTeacher.setText(subject.getTeacher());
-        holder.tvDescription.setText(subject.getDescription());
-    holder.itemView.setOnClickListener(v->{
-        Intent intent = new Intent(holder.itemView.getContext(), SubjectDetailsActivity.class);
-        intent.putExtra("subject_id", subject.getId());
-        intent.putExtra("user_id", subject.getUserId());
-        v.getContext().startActivity(intent);
+        if (holder.tvName != null) {
+            holder.tvName.setText(subject.getName());
+        }
+        if (holder.tvCode != null) {
+            holder.tvCode.setText(subject.getCode());
+        }
+        if (holder.tvTeacher != null) {
+            holder.tvTeacher.setText(subject.getTeacher());
+        }
+        if (holder.tvDescription != null) {
+            holder.tvDescription.setText(subject.getDescription());
+        }
 
-
-
-
-    });
-
-
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(holder.itemView.getContext(), SubjectDetailsActivity.class);
+            intent.putExtra("subject_id", subject.getId());
+            intent.putExtra("user_id", subject.getUserId());
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override

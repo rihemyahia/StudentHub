@@ -17,7 +17,7 @@ public class UserPersistant {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
         Cursor cursor = db.rawQuery(
-                "SELECT nom, prenom, email, password FROM " + DatabaseHelper.TABLE_USERS +
+                "SELECT id, nom, prenom, email, password FROM " + DatabaseHelper.TABLE_USERS +
                         " WHERE " + DatabaseHelper.COL_EMAIL + " = ? LIMIT 1",
                 new String[]{ email }
         );
@@ -25,10 +25,11 @@ public class UserPersistant {
         User user = null;
         if (cursor.moveToFirst()) {
             user = new User(
-                    cursor.getString(0),
+                    cursor.getInt(0),
                     cursor.getString(1),
                     cursor.getString(2),
-                    cursor.getString(3)
+                    cursor.getString(3),
+                    cursor.getString(4)
             );
         }
 
@@ -43,8 +44,10 @@ public class UserPersistant {
         cv.put(DatabaseHelper.COL_NOM, user.getNom());
         cv.put(DatabaseHelper.COL_PRENOM, user.getPrenom());
         cv.put(DatabaseHelper.COL_EMAIL, user.getEmail());
-        cv.put(DatabaseHelper.COL_PASSWORD, user.getPassword());
+        String hashedPassword =
+                PasswordUtils.hashPassword(user.getPassword());
 
+        cv.put(DatabaseHelper.COL_PASSWORD, hashedPassword);
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         long id = db.insert(DatabaseHelper.TABLE_USERS, null, cv);
         db.close();

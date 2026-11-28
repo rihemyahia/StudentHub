@@ -38,6 +38,9 @@ btnSubjects=findViewById(R.id.btnSubjects);
         });
 
         btnLogout.setOnClickListener(v -> {
+            SessionManager sessionManager = new SessionManager(HomeActivity.this);
+            sessionManager.logout();
+
             Intent intent = new Intent(HomeActivity.this, LoginActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
 
