@@ -31,7 +31,7 @@
                     android:layout_width="86dp"
                     android:layout_height="86dp"
                     android:background="@drawable/bg_logo_circle_sh"
-                    android:contentDescription="Logo StudentHub"
+                    android:contentDescription="@string/login_logo_desc"
                     android:elevation="8dp"
                     android:padding="15dp"
                     android:src="@drawable/ic_logo" />
@@ -41,7 +41,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
-                    android:text="STUDENTHUB"
+                    android:text="@string/app_name"
                     android:textColor="#FFB74D"
                     android:textSize="13sp"
                     android:textStyle="bold"
@@ -59,11 +59,12 @@
                     android:textStyle="bold"
                     android:gravity="center" />
 
+                <!-- Subtitle -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
-                    android:text="Bienvenue sur votre espace étudiant"
+                    android:text="@string/home_subtitle"
                     android:textColor="#DDE2F8"
                     android:textSize="14sp"
                     android:gravity="center" />
@@ -108,7 +109,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="YOUR ACADEMIC SPACE"
+                        android:text="@string/home_academic_space"
                         android:textColor="@color/sh_primary"
                         android:textSize="11sp"
                         android:textStyle="bold"
@@ -147,7 +148,6 @@
                         app:elevation="3dp" />
 
                 </LinearLayout>
-
             </com.google.android.material.card.MaterialCardView>
 
             <!-- OTHER SECTIONS -->
@@ -156,7 +156,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="26dp"
                 android:layout_marginBottom="13dp"
-                android:text="YOUR PLANNING"
+                android:text="@string/home_planning"
                 android:textColor="@color/sh_primary"
                 android:textSize="11sp"
                 android:textStyle="bold"
@@ -196,8 +196,21 @@
                         android:textColor="@color/sh_ink_soft"
                         android:textSize="14sp" />
 
-                </LinearLayout>
+                    <!-- ADD TASK BUTTON -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAddTask"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/afficherTask"
+                        android:textAllCaps="false"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        app:cornerRadius="15dp"
+                        app:backgroundTint="@color/sh_primary" />
 
+                </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <!-- DEADLINES CARD -->
@@ -234,7 +247,6 @@
                         android:textSize="14sp" />
 
                 </LinearLayout>
-
             </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
@@ -260,5 +272,4 @@
             app:strokeWidth="1.5dp" />
 
     </LinearLayout>
-
 </ScrollView>

@@ -3,6 +3,33 @@
     <!-- Application -->
     <string name="app_name">StudentHub</string>
     <string name="app_tagline">StudentHub</string>
+    <string name="home_subtitle">Bienvenue sur votre espace étudiant</string>
+    <string name="home_academic_space">VOTRE ESPACE ACADÉMIQUE</string>
+    <string name="home_planning">VOTRE PLANNING</string>
+    <!-- Add Task -->
+    <string name="user_not_identified">Utilisateur non identifié</string>
+    <string name="add_subject">Ajouter une matière</string>
+    <string name="add_subject_first">Ajoutez d\'abord une matière</string>
+    <string name="select_due_date">Veuillez choisir une date limite</string>
+    <string name="select_subject">Veuillez choisir une matière</string>
+    <string name="task_added_success">Tâche ajoutée avec succès</string>
+    <string name="task_add_error">Erreur lors de l\'ajout de la tâche</string>
+    <string name="priority_low">Faible</string>
+    <string name="priority_medium">Moyenne</string>
+    <string name="priority_high">Élevée</string>
+    <string name="task_status_todo">À faire</string>
+    <string name="task_status_progress">En cours</string>
+    <string name="task_status_done">Terminée</string>
+    <string name="choose_date">Choisir une date</string>
+    <string name="no_date_selected">Aucune date sélectionnée</string>
+    <string name="add_task">Ajouter une tâche</string>
+    <string name="task_title_hint">Titre de la tâche</string>
+    <string name="task_description_hint">Description de la tâche</string>
+    <string name="task_title_label">Titre</string>
+    <string name="task_description_label">Description</string>
+    <string name="subject_label">Matière</string>
+    <string name="due_date_label">Date limite</string>
+    <string name="priority_label">Priorité</string>
 
     <!-- Login -->
     <string name="login_logo_desc">Logo de l\'application</string>
@@ -22,6 +49,7 @@
     <string name="subject_teacher_label">Enseignant : %1$s</string>
     <string name="subject_description_label">Description : %1$s</string>
     <string name="subject_not_found">Matière introuvable</string>
+
     <!-- Register -->
     <string name="register_title">Créer un compte</string>
     <string name="register_nom_label">Nom</string>
@@ -30,6 +58,7 @@
     <string name="register_button">S\'inscrire</string>
     <string name="register_already_account">J\'ai déjà un compte</string>
     <string name="home_manage_subjects">Gérer mes matières</string>
+
     <!-- Home -->
     <string name="home_bienvenue">Bienvenue, %1$s !</string>
     <string name="home_mes_matieres">Mes matières</string>
@@ -39,6 +68,23 @@
     <string name="home_se_deconnecter">Se déconnecter</string>
     <string name="home_echeance_content">15/11 — Examen Maths&#10;• 20/11 — Remise rapport TP&#10;• 25/11 — Contrôle Physique</string>
     <string name="home_subjects_content">• Mathématiques&#10;• Physique&#10;• Informatique</string>
+    <!-- res/values/strings.xml -->
+    <string name="afficherTask">Afficher les tâches</string>
+    <!-- res/values/strings.xml -->
+    <string name="due_date">Date limite</string>
+    <string name="description">Description</string>
+    <string name="change_status">Changer le statut</string>
+    <string name="edit">Modifier</string>
+    <string name="delete">Supprimer</string>
+    <string name="cancel">Annuler</string>
+    <string name="confirm_delete_title">Supprimer la tâche</string>
+    <string name="confirm_delete_msg">Voulez-vous vraiment supprimer cette tâche ?</string>
+    <string name="task_deleted">La tâche a été supprimée avec succès.</string>
+    <string name="status_updated">Statut mis à jour.</string>
+    <string name="task_not_found">Tâche introuvable.</string>
+    <string name="no_subject">Aucune matière</string>
+    <string name="no_description">Aucune description</string>
+    <string name="no_tasks">Aucune tâche pour le moment.</string>
     <!-- Messages / Toasts -->
     <string name="msg_champs_vides">Veuillez remplir tous les champs</string>
     <string name="msg_email_invalide">Adresse e-mail invalide</string>
@@ -49,5 +95,4 @@
     <string name="msg_connexion_ok">Connexion réussie.</string>
     <string name="msg_connexion_ko">E-mail ou mot de passe incorrect.</string>
     <string name="msg_email_inconnu">Aucun compte ne correspond à cet e-mail.</string>
-
 </resources>

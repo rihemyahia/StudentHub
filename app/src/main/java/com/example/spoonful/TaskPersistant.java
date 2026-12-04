@@ -41,7 +41,6 @@ public class TaskPersistant {
     public ArrayList<Task> getAll(int userId) {
 
         ArrayList<Task> tasks = new ArrayList<>();
-
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
         String sql = "SELECT T.*, S." + DatabaseHelper.COL_NAME +
@@ -60,17 +59,19 @@ public class TaskPersistant {
         while (cursor.moveToNext()) {
 
             Task t = new Task(
-                    cursor.getInt(0),
-                    cursor.getString(1),
-                    cursor.getString(2),
-                    cursor.getString(3),
-                    cursor.getString(4),
-                    cursor.getString(5),
-                    cursor.getInt(6),
-                    cursor.getInt(7)
+                    cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_ID)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_TITLE)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_DESCRIPTION)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_DUE_DATE)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_PRIORITY)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_STATUS)),
+                    cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_SUBJECT_ID)),
+                    cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_USER_ID))
             );
 
-            t.setSubjectName(cursor.getString(8));
+            t.setSubjectName(
+                    cursor.getString(cursor.getColumnIndexOrThrow("subject_name"))
+            );
 
             tasks.add(t);
         }
@@ -79,8 +80,7 @@ public class TaskPersistant {
         db.close();
 
         return tasks;
-    }
-    // Récupérer toutes les tâches d'un utilisateur
+    }  // Récupérer toutes les tâches d'un utilisateur
     public String getSubjectName(int subjectId) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
@@ -102,15 +102,20 @@ public class TaskPersistant {
 
         return name;
     }
-    // Récupérer une tâche par son identifiant
     public Task findById(int id, int userId) {
 
         Task t = null;
-
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        String sql = "SELECT * FROM " + DatabaseHelper.TABLE_TACHE +
-                " WHERE " + DatabaseHelper.COL_ID + "=? AND " +
+        String sql = "SELECT T.*, S." + DatabaseHelper.COL_NAME +
+                " AS subject_name " +
+                " FROM " + DatabaseHelper.TABLE_TACHE + " T " +
+                " JOIN " + DatabaseHelper.TABLE_SUBJECTS + " S " +
+                " ON T." + DatabaseHelper.COL_TASK_SUBJECT_ID +
+                " = S." + DatabaseHelper.COL_SUBJECTS_ID +
+                " AND T." + DatabaseHelper.COL_USER_ID +
+                " = S." + DatabaseHelper.COL_USER_ID +
+                " WHERE T." + DatabaseHelper.COL_ID + "=? AND T." +
                 DatabaseHelper.COL_USER_ID + "=?";
 
         Cursor cursor = db.rawQuery(sql, new String[]{
@@ -121,14 +126,18 @@ public class TaskPersistant {
         if (cursor.moveToFirst()) {
 
             t = new Task(
-                    cursor.getInt(0),
-                    cursor.getString(1),
-                    cursor.getString(2),
-                    cursor.getString(3),
-                    cursor.getString(4),
-                    cursor.getString(5),
-                    cursor.getInt(6),
-                    cursor.getInt(7)
+                    cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_ID)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_TITLE)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_DESCRIPTION)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_DUE_DATE)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_PRIORITY)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_STATUS)),
+                    cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_SUBJECT_ID)),
+                    cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_USER_ID))
+            );
+
+            t.setSubjectName(
+                    cursor.getString(cursor.getColumnIndexOrThrow("subject_name"))
             );
         }
 
@@ -137,7 +146,6 @@ public class TaskPersistant {
 
         return t;
     }
-
     // Modifier une tâche
     public void modifier(Task t, int userId) {
 
