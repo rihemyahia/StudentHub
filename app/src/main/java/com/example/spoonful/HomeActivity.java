@@ -27,6 +27,9 @@ public class HomeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
 
+        // Demander la permission de notification (Android 13+)
+        NotificationHelper.requestNotificationPermission(this);
+
         // Initialiser les DAO
         taskPersistant = new TaskPersistant(this);
         subjectsPersistant = new SubjectsPersistant(this);

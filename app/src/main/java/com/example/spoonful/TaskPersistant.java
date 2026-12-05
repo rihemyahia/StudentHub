@@ -41,8 +41,17 @@ public class TaskPersistant {
         args.add(String.valueOf(userId));
 
         if (statut != null && !statut.isEmpty()) {
-            sql.append(" AND T.").append(DatabaseHelper.COL_TASK_STATUS).append("=?");
-            args.add(statut);
+            String s = statut.trim().toLowerCase();
+            if (s.equals("à faire") || s.equals("a faire") || s.equals("todo")) {
+                sql.append(" AND (LOWER(T.").append(DatabaseHelper.COL_TASK_STATUS).append(") IN ('à faire', 'a faire', 'todo'))");
+            } else if (s.equals("en cours") || s.equals("progress") || s.equals("in progress")) {
+                sql.append(" AND (LOWER(T.").append(DatabaseHelper.COL_TASK_STATUS).append(") IN ('en cours', 'progress', 'in progress'))");
+            } else if (s.equals("terminée") || s.equals("terminee") || s.equals("done")) {
+                sql.append(" AND (LOWER(T.").append(DatabaseHelper.COL_TASK_STATUS).append(") IN ('terminée', 'terminee', 'done'))");
+            } else {
+                sql.append(" AND T.").append(DatabaseHelper.COL_TASK_STATUS).append("=?");
+                args.add(statut);
+            }
         }
         if (subjectId > 0) {
             sql.append(" AND T.").append(DatabaseHelper.COL_TASK_SUBJECT_ID).append("=?");
@@ -79,9 +88,9 @@ public class TaskPersistant {
             int n = c.getInt(1);
             if (statut == null) continue;
             String s = statut.trim().toLowerCase();
-            if (s.equals("à faire") || s.equals("a faire")) res[0] = n;
-            else if (s.equals("en cours"))                  res[1] = n;
-            else if (s.equals("terminée") || s.equals("terminee")) res[2] = n;
+            if (s.equals("à faire") || s.equals("a faire") || s.equals("todo")) res[0] += n;
+            else if (s.equals("en cours") || s.equals("progress") || s.equals("in progress")) res[1] += n;
+            else if (s.equals("terminée") || s.equals("terminee") || s.equals("done")) res[2] += n;
         }
         c.close();
         db.close();

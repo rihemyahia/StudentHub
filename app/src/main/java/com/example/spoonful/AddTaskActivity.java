@@ -51,6 +51,10 @@ public class AddTaskActivity extends AppCompatActivity {
         taskPersistant = new TaskPersistant(this);
         subjectsPersistant = new SubjectsPersistant(this);
         SessionManager sessionManager = new SessionManager(this);
+
+        // Demander la permission de notification (Android 13+)
+        NotificationHelper.requestNotificationPermission(this);
+
         // Récupérer l'utilisateur connecté
         userId = getIntent().getIntExtra("user_id", -1);
 if(userId==-1){
@@ -118,27 +122,26 @@ btnAddTask.setOnClickListener(v -> ajouterTask());
         Subjects selectedSubject = subjectsList.get(position);
         int subjectId = selectedSubject.getId();
 
-        // Enregistrer une priorité indépendante de la langue
         int priorityPosition = spPriority.getSelectedItemPosition();
 
         String priority;
 
         switch (priorityPosition) {
             case 0:
-                priority = "low";
+                priority = "Faible";
                 break;
 
             case 1:
-                priority = "medium";
+                priority = "Moyenne";
                 break;
 
             default:
-                priority = "high";
+                priority = "Élevée";
                 break;
         }
 
         // Statut initial
-        String status = "todo";
+        String status = "À faire";
 
         // Créer la tâche
         Task task = new Task(
