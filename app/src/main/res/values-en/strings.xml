@@ -23,6 +23,16 @@
     <string name="home_subtitle">Welcome to your student space</string>
     <string name="home_academic_space">YOUR ACADEMIC SPACE</string>
     <string name="home_planning">YOUR PLANNING</string>
+    <string name="home_dashboard_title">DASHBOARD</string>
+    <string name="home_dashboard_sub">Global overview of your progress</string>
+    <string name="home_stat_subjects">Subjects</string>
+    <string name="home_stat_todo">To Do</string>
+    <string name="home_stat_in_progress">In Progress</string>
+    <string name="home_stat_completed">Completed</string>
+    <string name="home_completion_rate">Task Completion Rate</string>
+    <string name="home_completion_rate_format">%1$d%%</string>
+    <string name="home_btn_add_task">+ New Task</string>
+    <string name="home_btn_view_tasks">View All Tasks</string>
 
     <!-- Filters & Counters -->
     <string name="filter_all">All</string>

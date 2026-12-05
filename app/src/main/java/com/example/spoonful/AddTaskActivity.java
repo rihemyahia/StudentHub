@@ -162,6 +162,8 @@ btnAddTask.setOnClickListener(v -> ajouterTask());
                     Toast.LENGTH_SHORT
             ).show();
 
+            NotificationHelper.sendTaskReminder(this, title, dueDate);
+
             finish();
 
         } else {

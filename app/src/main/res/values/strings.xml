@@ -6,6 +6,16 @@
     <string name="home_subtitle">Bienvenue sur votre espace étudiant</string>
     <string name="home_academic_space">VOTRE ESPACE ACADÉMIQUE</string>
     <string name="home_planning">VOTRE PLANNING</string>
+    <string name="home_dashboard_title">TABLEAU DE BORD</string>
+    <string name="home_dashboard_sub">Aperçu global de votre progression</string>
+    <string name="home_stat_subjects">Matières</string>
+    <string name="home_stat_todo">À faire</string>
+    <string name="home_stat_in_progress">En cours</string>
+    <string name="home_stat_completed">Terminées</string>
+    <string name="home_completion_rate">Taux d\'achèvement des tâches</string>
+    <string name="home_completion_rate_format">%1$d%%</string>
+    <string name="home_btn_add_task">+ Nouvelle tâche</string>
+    <string name="home_btn_view_tasks">Voir toutes les tâches</string>
 
     <!-- Add Task -->
     <string name="user_not_identified">Utilisateur non identifié</string>
