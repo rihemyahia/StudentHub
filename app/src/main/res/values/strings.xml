@@ -6,6 +6,7 @@
     <string name="home_subtitle">Bienvenue sur votre espace étudiant</string>
     <string name="home_academic_space">VOTRE ESPACE ACADÉMIQUE</string>
     <string name="home_planning">VOTRE PLANNING</string>
+
     <!-- Add Task -->
     <string name="user_not_identified">Utilisateur non identifié</string>
     <string name="add_subject">Ajouter une matière</string>
@@ -31,6 +32,30 @@
     <string name="due_date_label">Date limite</string>
     <string name="priority_label">Priorité</string>
 
+    <!-- Add/Edit Subject Strings -->
+    <string name="subject_add_header_sub">NOUVELLE MATIÈRE</string>
+    <string name="subject_add_title">Ajouter une matière</string>
+    <string name="subject_add_desc">Organisez vos cours et enseignements.</string>
+    <string name="subject_info_card">INFORMATIONS DE LA MATIÈRE</string>
+    <string name="subject_info_subtitle">Détails du cours</string>
+    <string name="subject_name_label">Nom de la matière</string>
+    <string name="subject_code_label">Code de la matière</string>
+    <string name="subject_teacher_label">Enseignant</string>
+    <string name="subject_description_label">Description</string>
+    <string name="subject_add_button">Ajouter la matière</string>
+    <string name="subject_edit_header_sub">MODIFICATION</string>
+    <string name="subject_edit_title">Modifier la matière</string>
+    <string name="subject_edit_desc">Mettez à jour les informations du cours.</string>
+    <string name="subject_save_button">Enregistrer les modifications</string>
+
+    <!-- Filters & Counters -->
+    <string name="filter_all">Toutes</string>
+    <string name="filter_all_subjects">Toutes les matières</string>
+    <string name="counter_todo">À faire : %d</string>
+    <string name="counter_progress">En cours : %d</string>
+    <string name="counter_done">Terminées : %d</string>
+    <string name="overdue_label">En retard ⚠️</string>
+
     <!-- Login -->
     <string name="login_logo_desc">Logo de l\'application</string>
     <string name="login_welcome">Bon retour parmi nous</string>
@@ -45,9 +70,9 @@
     <string name="login_footer">StudentHub — Organisez votre vie universitaire</string>
     <string name="subject_details_title">Détails de la matière</string>
     <string name="subject_back">Retour</string>
-    <string name="subject_code_label">Code : %1$s</string>
-    <string name="subject_teacher_label">Enseignant : %1$s</string>
-    <string name="subject_description_label">Description : %1$s</string>
+    <string name="subject_code_display">Code : %1$s</string>
+    <string name="subject_teacher_display">Enseignant : %1$s</string>
+    <string name="subject_description_display">Description : %1$s</string>
     <string name="subject_not_found">Matière introuvable</string>
 
     <!-- Register -->
@@ -68,9 +93,8 @@
     <string name="home_se_deconnecter">Se déconnecter</string>
     <string name="home_echeance_content">15/11 — Examen Maths&#10;• 20/11 — Remise rapport TP&#10;• 25/11 — Contrôle Physique</string>
     <string name="home_subjects_content">• Mathématiques&#10;• Physique&#10;• Informatique</string>
-    <!-- res/values/strings.xml -->
     <string name="afficherTask">Afficher les tâches</string>
-    <!-- res/values/strings.xml -->
+
     <string name="due_date">Date limite</string>
     <string name="description">Description</string>
     <string name="change_status">Changer le statut</string>
@@ -85,6 +109,7 @@
     <string name="no_subject">Aucune matière</string>
     <string name="no_description">Aucune description</string>
     <string name="no_tasks">Aucune tâche pour le moment.</string>
+
     <!-- Messages / Toasts -->
     <string name="msg_champs_vides">Veuillez remplir tous les champs</string>
     <string name="msg_email_invalide">Adresse e-mail invalide</string>

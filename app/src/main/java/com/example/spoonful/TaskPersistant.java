@@ -15,7 +15,92 @@ public class TaskPersistant {
     public TaskPersistant(Context contexte) {
         dbHelper = new DatabaseHelper(contexte);
     }
+// Dans TaskPersistant.java — ajouter ces méthodes
 
+    /** Récupère les tâches avec filtres optionnels.
+     *  @param userId     utilisateur connecté
+     *  @param statut     null = tous, sinon "À faire"/"En cours"/"Terminée"
+     *  @param subjectId  -1 = toutes matières
+     *  @param triParDate true = ORDER BY due_date ASC
+     */
+    public ArrayList<Task> getFiltered(int userId, String statut,
+                                       int subjectId, boolean triParDate) {
+
+        ArrayList<Task> tasks = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+
+        StringBuilder sql = new StringBuilder(
+                "SELECT T.*, S." + DatabaseHelper.COL_NAME + " AS subject_name " +
+                        " FROM " + DatabaseHelper.TABLE_TACHE + " T " +
+                        " JOIN " + DatabaseHelper.TABLE_SUBJECTS + " S " +
+                        "   ON T." + DatabaseHelper.COL_TASK_SUBJECT_ID + " = S." + DatabaseHelper.COL_SUBJECTS_ID +
+                        "  AND T." + DatabaseHelper.COL_USER_ID + " = S." + DatabaseHelper.COL_USER_ID +
+                        " WHERE T." + DatabaseHelper.COL_USER_ID + "=?");
+
+        ArrayList<String> args = new ArrayList<>();
+        args.add(String.valueOf(userId));
+
+        if (statut != null && !statut.isEmpty()) {
+            sql.append(" AND T.").append(DatabaseHelper.COL_TASK_STATUS).append("=?");
+            args.add(statut);
+        }
+        if (subjectId > 0) {
+            sql.append(" AND T.").append(DatabaseHelper.COL_TASK_SUBJECT_ID).append("=?");
+            args.add(String.valueOf(subjectId));
+        }
+        if (triParDate) {
+            sql.append(" ORDER BY T.").append(DatabaseHelper.COL_TASK_DUE_DATE).append(" ASC");
+        }
+
+        Cursor cursor = db.rawQuery(sql.toString(), args.toArray(new String[0]));
+        while (cursor.moveToNext()) {
+            Task t = cursorToTask(cursor);
+            t.setSubjectName(cursor.getString(cursor.getColumnIndexOrThrow("subject_name")));
+            tasks.add(t);
+        }
+        cursor.close();
+        db.close();
+        return tasks;
+    }
+
+    /** Compteurs par statut pour un utilisateur. Retourne {àFaire, enCours, terminées}. */
+    public int[] getCompteursStatut(int userId) {
+        int[] res = new int[3];
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor c = db.rawQuery(
+                "SELECT " + DatabaseHelper.COL_TASK_STATUS + ", COUNT(*) " +
+                        "FROM " + DatabaseHelper.TABLE_TACHE +
+                        " WHERE " + DatabaseHelper.COL_USER_ID + "=? " +
+                        "GROUP BY " + DatabaseHelper.COL_TASK_STATUS,
+                new String[]{String.valueOf(userId)});
+
+        while (c.moveToNext()) {
+            String statut = c.getString(0);
+            int n = c.getInt(1);
+            if (statut == null) continue;
+            String s = statut.trim().toLowerCase();
+            if (s.equals("à faire") || s.equals("a faire")) res[0] = n;
+            else if (s.equals("en cours"))                  res[1] = n;
+            else if (s.equals("terminée") || s.equals("terminee")) res[2] = n;
+        }
+        c.close();
+        db.close();
+        return res;
+    }
+
+    /** Factorisation du mapping Cursor → Task (réutilisée partout). */
+    private Task cursorToTask(Cursor cursor) {
+        return new Task(
+                cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_ID)),
+                cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_TITLE)),
+                cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_DESCRIPTION)),
+                cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_DUE_DATE)),
+                cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_PRIORITY)),
+                cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_STATUS)),
+                cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TASK_SUBJECT_ID)),
+                cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_USER_ID))
+        );
+    }
     // Ajouter une tâche
     public long ajouterTask(Task t) {
 

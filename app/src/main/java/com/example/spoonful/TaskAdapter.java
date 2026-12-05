@@ -11,7 +11,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.Locale;
 
 public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder> {
 
@@ -54,7 +57,15 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         holder.tvTitle.setText(task.getTitle());
         holder.tvSubject.setText(
                 task.getSubjectName() != null ? task.getSubjectName() : "—");
-        holder.tvDate.setText(task.getDueDate());
+
+        // Bonus 4: Identifier les tâches en retard
+        if (estEnRetard(task.getDueDate(), task.getStatus())) {
+            holder.tvDate.setTextColor(Color.parseColor("#E53935")); // Rouge
+            holder.tvDate.setText(task.getDueDate() + "  ⚠️ En retard");
+        } else {
+            holder.tvDate.setTextColor(Color.parseColor("#858DA5"));
+            holder.tvDate.setText(task.getDueDate());
+        }
 
         // Priorité
         holder.tvPriority.setText(task.getPriority());
@@ -92,6 +103,18 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         if (status == null) return false;
         String s = status.trim().toLowerCase();
         return s.equals("terminée") || s.equals("terminee") || s.equals("done");
+    }
+
+    private boolean estEnRetard(String dueDateStr, String status) {
+        if (dueDateStr == null || dueDateStr.isEmpty() || estTerminee(status)) return false;
+        try {
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT);
+            Date dueDate = sdf.parse(dueDateStr);
+            Date today = new Date();
+            return dueDate != null && dueDate.before(today);
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     private int getPriorityColor(String priority) {

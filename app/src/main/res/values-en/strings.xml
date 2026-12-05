@@ -5,9 +5,9 @@
     <string name="app_tagline">StudentHub</string>
     <string name="subject_details_title">Subject Details</string>
     <string name="subject_back">Back</string>
-    <string name="subject_code_label">Code: %1$s</string>
-    <string name="subject_teacher_label">Teacher: %1$s</string>
-    <string name="subject_description_label">Description: %1$s</string>
+    <string name="subject_code_display">Code: %1$s</string>
+    <string name="subject_teacher_display">Teacher: %1$s</string>
+    <string name="subject_description_display">Description: %1$s</string>
     <string name="subject_not_found">Subject not found</string>
 
     <!-- Priority & Status -->
@@ -23,6 +23,31 @@
     <string name="home_subtitle">Welcome to your student space</string>
     <string name="home_academic_space">YOUR ACADEMIC SPACE</string>
     <string name="home_planning">YOUR PLANNING</string>
+
+    <!-- Filters & Counters -->
+    <string name="filter_all">All</string>
+    <string name="filter_all_subjects">All subjects</string>
+    <string name="counter_todo">To do: %d</string>
+    <string name="counter_progress">In progress: %d</string>
+    <string name="counter_done">Done: %d</string>
+    <string name="overdue_label">Overdue ⚠️</string>
+
+    <!-- Add Subject Strings -->
+    <string name="subject_add_header_sub">NEW SUBJECT</string>
+    <string name="subject_add_title">Add a Subject</string>
+    <string name="subject_add_desc">Organize your courses and classes.</string>
+    <string name="subject_info_card">SUBJECT INFORMATION</string>
+    <string name="subject_info_subtitle">Course details</string>
+    <string name="subject_name_label">Subject name</string>
+    <string name="subject_code_label">Subject code</string>
+    <string name="subject_teacher_label">Teacher</string>
+    <string name="subject_description_label">Description</string>
+    <string name="subject_add_button">Add Subject</string>
+    <string name="subject_edit_header_sub">EDITING</string>
+    <string name="subject_edit_title">Edit Subject</string>
+    <string name="subject_edit_desc">Update course information.</string>
+    <string name="subject_save_button">Save Changes</string>
+
     <!-- Add Task -->
     <string name="add_subject_first">Please add a subject first</string>
     <string name="select_due_date">Please choose a due date</string>
@@ -40,7 +65,7 @@
     <string name="priority_label">Priority</string>
     <string name="afficherTask">Display all tasks</string>
 
-    <!-- res/values-en/strings.xml -->
+    <!-- Task Details -->
     <string name="due_date">Due date</string>
     <string name="description">Description</string>
     <string name="change_status">Change status</string>
@@ -54,8 +79,8 @@
     <string name="task_not_found">Task not found.</string>
     <string name="no_subject">No subject</string>
     <string name="no_description">No description</string>
-    <!-- res/values/strings.xml -->
-    <string name="no_tasks">Aucune tâche pour le moment.</string>
+    <string name="no_tasks">No tasks yet.</string>
+
     <!-- Login -->
     <string name="login_logo_desc">Application logo</string>
     <string name="login_welcome">Welcome back</string>
