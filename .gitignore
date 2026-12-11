@@ -17,3 +17,5 @@ local.properties
 .gradle-user/
 .gradle/
 build/
+output/
+Spoonful_Functionalities.txt
