@@ -23,7 +23,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
 
     private TextView tvTitle, tvSubject, tvDate, tvDescription, tvPriority, tvStatus;
     private Spinner spStatus;
-    private Button btnEdit, btnDelete;
+    private Button btnEdit, btnDelete, btnFocus;
 
     private TaskPersistant taskPersistant;
     private Task task;
@@ -70,6 +70,10 @@ if(userId==-1 ){
         spStatus      = findViewById(R.id.spStatus);
         btnEdit       = findViewById(R.id.btnEdit);
         btnDelete     = findViewById(R.id.btnDelete);
+        btnFocus      = findViewById(R.id.btnFocus);
+
+        // Bottom Navigation Bar
+        NavigationHelper.setupBottomNav(this, R.id.nav_tasks, userId);
 
         afficherTache();
 
@@ -110,6 +114,12 @@ if(userId==-1 ){
 
         // Bouton Supprimer
         btnDelete.setOnClickListener(v -> confirmerSuppression());
+
+        btnFocus.setOnClickListener(v -> {
+            Intent intent = new Intent(TaskDetailsActivity.this, FocusActivity.class);
+            intent.putExtra(FocusActivity.EXTRA_TASK_TITLE, task.getTitle());
+            startActivity(intent);
+        });
     }
 
     @Override
@@ -144,11 +154,11 @@ if(userId==-1 ){
                         : task.getDescription());
 
         // Priorité
-        tvPriority.setText(task.getPriority());
+        tvPriority.setText(task.getLocalizedPriority(this));
         tvPriority.setBackgroundColor(couleurPriorite(task.getPriority()));
 
         // Statut
-        tvStatus.setText(task.getStatus());
+        tvStatus.setText(task.getLocalizedStatus(this));
         tvStatus.setBackgroundColor(couleurStatut(task.getStatus()));
 
         // Tâche terminée → barrée

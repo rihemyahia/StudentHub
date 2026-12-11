@@ -8,11 +8,12 @@ import android.database.sqlite.SQLiteOpenHelper;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     public static final String DB_NAME = "gestion_comptes.db";
-    public static final int DB_VERSION = 3;
+    public static final int DB_VERSION = 6;
 
     public static final String TABLE_USERS = "users";
     public static final String TABLE_SUBJECTS = "subjects";
     public static final String TABLE_TACHE = "taches";
+    public static final String TABLE_SUBJECT_NOTES = "subject_notes";
 
 
     public static final String COL_ID = "id";
@@ -41,8 +42,22 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_EMAIL = "email";
     public static final String COL_PASSWORD = "password";
 
+    public static final String COL_NOTE_TITLE = "title";
+    public static final String COL_NOTE_CONTENT = "content";
+    public static final String COL_NOTE_LINK = "link";
+    public static final String COL_NOTE_CREATED_AT = "created_at";
+    public static final String COL_NOTE_PINNED = "pinned";
+    public static final String COL_NOTE_ATTACHMENT_URI = "attachment_uri";
+    public static final String COL_NOTE_ATTACHMENT_NAME = "attachment_name";
+
     public DatabaseHelper(Context context) {
         super(context, DB_NAME, null, DB_VERSION);
+    }
+
+    @Override
+    public void onConfigure(SQLiteDatabase db) {
+        super.onConfigure(db);
+        db.setForeignKeyConstraintsEnabled(true);
     }
 
     @Override
@@ -86,6 +101,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         db.execSQL(sqlTache);
 
+        createSubjectNotesTable(db);
+
 
 
     }
@@ -110,6 +127,36 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
             db.execSQL(sqlTache);
         }
+
+        if (oldVersion < 5) {
+            createSubjectNotesTable(db);
+        } else if (oldVersion < 6) {
+            db.execSQL("ALTER TABLE " + TABLE_SUBJECT_NOTES +
+                    " ADD COLUMN " + COL_NOTE_PINNED + " INTEGER NOT NULL DEFAULT 0");
+            db.execSQL("ALTER TABLE " + TABLE_SUBJECT_NOTES +
+                    " ADD COLUMN " + COL_NOTE_ATTACHMENT_URI + " TEXT");
+            db.execSQL("ALTER TABLE " + TABLE_SUBJECT_NOTES +
+                    " ADD COLUMN " + COL_NOTE_ATTACHMENT_NAME + " TEXT");
+        }
+    }
+
+    private void createSubjectNotesTable(SQLiteDatabase db) {
+        String sql = "CREATE TABLE " + TABLE_SUBJECT_NOTES + " (" +
+                COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COL_TASK_SUBJECT_ID + " INTEGER NOT NULL, " +
+                COL_USER_ID + " INTEGER NOT NULL, " +
+                COL_NOTE_TITLE + " TEXT NOT NULL, " +
+                COL_NOTE_CONTENT + " TEXT NOT NULL, " +
+                COL_NOTE_LINK + " TEXT, " +
+                COL_NOTE_CREATED_AT + " INTEGER NOT NULL, " +
+                COL_NOTE_PINNED + " INTEGER NOT NULL DEFAULT 0, " +
+                COL_NOTE_ATTACHMENT_URI + " TEXT, " +
+                COL_NOTE_ATTACHMENT_NAME + " TEXT, " +
+                "FOREIGN KEY(" + COL_TASK_SUBJECT_ID + ") REFERENCES " +
+                TABLE_SUBJECTS + "(" + COL_ID + ") ON DELETE CASCADE, " +
+                "FOREIGN KEY(" + COL_USER_ID + ") REFERENCES " +
+                TABLE_USERS + "(" + COL_ID + ") ON DELETE CASCADE)";
+        db.execSQL(sql);
     }
 
 }

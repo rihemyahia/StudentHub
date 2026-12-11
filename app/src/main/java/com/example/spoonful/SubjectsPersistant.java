@@ -39,15 +39,19 @@ public class SubjectsPersistant {
 
     public void supprimer(int id, int userId) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
-        String sql = "DELETE FROM " + DatabaseHelper.TABLE_SUBJECTS +
-                " WHERE " + DatabaseHelper.COL_SUBJECTS_ID + "=? AND " +
-                DatabaseHelper.COL_USER_ID + "=?";
-
-        db.execSQL(sql, new String[]{
-                String.valueOf(id),
-                String.valueOf(userId)
-        });
-        db.close();
+        db.beginTransaction();
+        try {
+            db.delete(DatabaseHelper.TABLE_TACHE,
+                    DatabaseHelper.COL_TASK_SUBJECT_ID + "=? AND " + DatabaseHelper.COL_USER_ID + "=?",
+                    new String[]{String.valueOf(id), String.valueOf(userId)});
+            db.delete(DatabaseHelper.TABLE_SUBJECTS,
+                    DatabaseHelper.COL_SUBJECTS_ID + "=? AND " + DatabaseHelper.COL_USER_ID + "=?",
+                    new String[]{String.valueOf(id), String.valueOf(userId)});
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+            db.close();
+        }
     }
 
     public void modifier(Subjects s, int userId) {

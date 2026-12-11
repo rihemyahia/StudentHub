@@ -16,26 +16,18 @@ public class UserPersistant {
     public User findByEmail(String email) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        Cursor cursor = db.rawQuery(
+        try (Cursor cursor = db.rawQuery(
                 "SELECT id, nom, prenom, email, password FROM " + DatabaseHelper.TABLE_USERS +
-                        " WHERE " + DatabaseHelper.COL_EMAIL + " = ? LIMIT 1",
-                new String[]{ email }
-        );
-
-        User user = null;
-        if (cursor.moveToFirst()) {
-            user = new User(
-                    cursor.getInt(0),
-                    cursor.getString(1),
-                    cursor.getString(2),
-                    cursor.getString(3),
-                    cursor.getString(4)
-            );
+                        " WHERE " + DatabaseHelper.COL_EMAIL + " = ? COLLATE NOCASE LIMIT 1",
+                new String[]{email.trim()})) {
+            if (cursor.moveToFirst()) {
+                return new User(cursor.getInt(0), cursor.getString(1), cursor.getString(2),
+                        cursor.getString(3), cursor.getString(4));
+            }
+            return null;
+        } finally {
+            db.close();
         }
-
-        cursor.close();
-        db.close();
-        return user;
     }
 
 
@@ -49,9 +41,11 @@ public class UserPersistant {
 
         cv.put(DatabaseHelper.COL_PASSWORD, hashedPassword);
         SQLiteDatabase db = dbHelper.getWritableDatabase();
-        long id = db.insert(DatabaseHelper.TABLE_USERS, null, cv);
-        db.close();
-        return id;
+        try {
+            return db.insert(DatabaseHelper.TABLE_USERS, null, cv);
+        } finally {
+            db.close();
+        }
     }
 
 
@@ -59,14 +53,14 @@ public class UserPersistant {
     public boolean emailExiste(String email) {
 
         SQLiteDatabase db=dbHelper.getReadableDatabase();
-        Cursor cursor=db.rawQuery(
-
-"select 1 from "+DatabaseHelper.TABLE_USERS+" where "+DatabaseHelper.COL_EMAIL+"=? Limit 1", new String[]{ email}
-        );
-        boolean exists = cursor.moveToFirst();
-        cursor.close();
-        db.close();
-        return exists;
+        try (Cursor cursor = db.rawQuery(
+                "SELECT 1 FROM " + DatabaseHelper.TABLE_USERS + " WHERE " +
+                        DatabaseHelper.COL_EMAIL + "=? COLLATE NOCASE LIMIT 1",
+                new String[]{email.trim()})) {
+            return cursor.moveToFirst();
+        } finally {
+            db.close();
+        }
 
 
 

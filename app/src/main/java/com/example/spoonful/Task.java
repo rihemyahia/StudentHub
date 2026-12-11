@@ -1,5 +1,6 @@
-
 package com.example.spoonful;
+
+import android.content.Context;
 
 public class Task {
 
@@ -96,5 +97,45 @@ public class Task {
 
     public void setUserId(int userId) {
         this.userId = userId;
+    }
+
+    public String getLocalizedPriority(Context context) {
+        if (priority == null) return "";
+        String p = priority.trim().toLowerCase();
+        switch (p) {
+            case "low":
+            case "faible":
+                return context.getString(R.string.priority_low);
+            case "medium":
+            case "moyenne":
+                return context.getString(R.string.priority_medium);
+            case "high":
+            case "élevée":
+            case "elevee":
+                return context.getString(R.string.priority_high);
+            default:
+                return priority;
+        }
+    }
+
+    public String getLocalizedStatus(Context context) {
+        if (status == null) return "";
+        String s = status.trim().toLowerCase();
+        switch (s) {
+            case "todo":
+            case "à faire":
+            case "a faire":
+                return context.getString(R.string.task_status_todo);
+            case "progress":
+            case "en cours":
+            case "in progress":
+                return context.getString(R.string.task_status_progress);
+            case "done":
+            case "terminée":
+            case "terminee":
+                return context.getString(R.string.task_status_done);
+            default:
+                return status;
+        }
     }
 }

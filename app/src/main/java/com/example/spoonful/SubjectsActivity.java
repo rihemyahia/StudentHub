@@ -40,6 +40,9 @@ public class SubjectsActivity extends AppCompatActivity {
 
         subjectsPersistant = new SubjectsPersistant(this);
 
+        // Setup Bottom Navigation Bar
+        NavigationHelper.setupBottomNav(this, R.id.nav_subjects, userId);
+
         rvSubjects.setLayoutManager(new LinearLayoutManager(this));
 
         btnAddSubject.setOnClickListener(v -> {

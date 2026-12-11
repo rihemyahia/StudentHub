@@ -4,80 +4,69 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="14dp"
-    app:cardCornerRadius="20dp"
-    app:cardElevation="3dp"
-    app:cardBackgroundColor="#FFFFFF"
-    app:strokeWidth="1dp"
-    app:strokeColor="#EAEFFD">
+    android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="@color/sh_card"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/sh_divider"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:padding="19dp">
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="15dp">
 
-        <!-- SUBJECT ICON -->
         <FrameLayout
-            android:layout_width="54dp"
-            android:layout_height="54dp"
-            android:background="@drawable/bg_subject_icon"
-            android:gravity="center">
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_subject_icon">
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="✦"
-                android:textColor="#5367D5"
-                android:textSize="25sp"/>
-
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_subject_book" />
         </FrameLayout>
 
-        <!-- SUBJECT INFORMATION -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:layout_marginStart="16dp">
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/tvSubjectName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Mathematics"
-                android:textColor="#26345C"
-                android:textSize="18sp"
-                android:textStyle="bold"
+                android:ellipsize="end"
                 android:maxLines="2"
-                android:ellipsize="end"/>
+                android:textColor="@color/sh_ink"
+                android:textSize="17sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvSubjectCode"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:paddingHorizontal="11dp"
-                android:paddingVertical="5dp"
+                android:layout_marginTop="7dp"
                 android:background="@drawable/bg_subject_code"
-                android:text="MATH101"
-                android:textColor="#5367D5"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:textColor="@color/sh_primary"
                 android:textSize="12sp"
-                android:textStyle="bold"/>
-
+                android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- ARROW -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="›"
-            android:textColor="#8D99C7"
-            android:textSize="30sp"
-            android:layout_marginStart="8dp"/>
-
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginStart="8dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_chevron_right" />
     </LinearLayout>
-
 </com.google.android.material.card.MaterialCardView>

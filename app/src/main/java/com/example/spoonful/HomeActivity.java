@@ -68,6 +68,9 @@ public class HomeActivity extends AppCompatActivity {
             email = sessionManager.getEmail();
         }
 
+        // Setup Bottom Navigation Bar
+        NavigationHelper.setupBottomNav(this, R.id.nav_home, userId);
+
         // Afficher les informations
         if (prenom != null && !prenom.isEmpty()) {
             tvWelcome.setText(getString(R.string.home_bienvenue, prenom));

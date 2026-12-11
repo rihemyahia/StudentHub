@@ -3,6 +3,7 @@ package com.example.spoonful;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.AlarmManager;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -74,6 +75,31 @@ public class NotificationHelper {
         NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (manager != null) {
             manager.notify((int) System.currentTimeMillis(), builder.build());
+        }
+    }
+
+    /**
+     * Programmer un rappel d'échéance à une date/heure spécifique via AlarmManager.
+     */
+    public static void scheduleTaskAlarm(Context context, String taskTitle, String dueDate, long triggerAtMillis) {
+        Intent intent = new Intent(context, TaskReminderReceiver.class);
+        intent.putExtra("task_title", taskTitle);
+        intent.putExtra("due_date", dueDate);
+
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(
+                context,
+                (int) System.currentTimeMillis(),
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        if (alarmManager != null) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent);
+            } else {
+                alarmManager.setExact(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent);
+            }
         }
     }
 }

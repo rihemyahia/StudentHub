@@ -13,8 +13,10 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.Locale;
 
 public class AddTaskActivity extends AppCompatActivity {
@@ -165,7 +167,26 @@ btnAddTask.setOnClickListener(v -> ajouterTask());
                     Toast.LENGTH_SHORT
             ).show();
 
+            // 1. Notification immédiate de confirmation
             NotificationHelper.sendTaskReminder(this, title, dueDate);
+
+            // 2. Programmer l'alarme pour le jour J (à 9h00 du matin le jour de la due_date)
+            try {
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT);
+                Date date = sdf.parse(dueDate);
+                if (date != null) {
+                    Calendar calendar = Calendar.getInstance();
+                    calendar.setTime(date);
+                    calendar.set(Calendar.HOUR_OF_DAY, 9);
+                    calendar.set(Calendar.MINUTE, 0);
+                    calendar.set(Calendar.SECOND, 0);
+
+                    long triggerTime = calendar.getTimeInMillis();
+                    if (triggerTime > System.currentTimeMillis()) {
+                        NotificationHelper.scheduleTaskAlarm(this, title, dueDate, triggerTime);
+                    }
+                }
+            } catch (Exception ignored) {}
 
             finish();
 

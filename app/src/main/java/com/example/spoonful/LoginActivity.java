@@ -39,7 +39,7 @@ public class LoginActivity extends AppCompatActivity {
 
         btnLogin.setOnClickListener(v -> {
             String password = etPassword.getText().toString();
-            String email    = etEmail.getText().toString();
+            String email    = etEmail.getText().toString().trim();
 
             if (password.isEmpty() || email.isEmpty()) {
                 Toast.makeText(this, "Veuillez remplir tous les champs", Toast.LENGTH_SHORT).show();

@@ -40,8 +40,8 @@ etSubjectCode=findViewById(R.id.etSubjectCode);
         String code = etSubjectCode.getText().toString().trim();
         String teacher = etTeacher.getText().toString().trim();
         String description = etDescription.getText().toString().trim();
-        if (name.isEmpty() || code.isEmpty() || teacher.isEmpty() || description.isEmpty()) {
-            Toast.makeText(this, "Veuillez remplir tous les champs", Toast.LENGTH_SHORT).show();
+        if (name.isEmpty() || code.isEmpty()) {
+            Toast.makeText(this, "Veuillez saisir le nom et le code de la matière", Toast.LENGTH_SHORT).show();
             return;
         }
         Subjects s = new Subjects(name, code, teacher, description, userId);

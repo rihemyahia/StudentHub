@@ -31,8 +31,19 @@
     <string name="home_stat_completed">Completed</string>
     <string name="home_completion_rate">Task Completion Rate</string>
     <string name="home_completion_rate_format">%1$d%%</string>
-    <string name="home_btn_add_task">+ New Task</string>
+    <string name="home_btn_add_task"> New Task</string>
     <string name="home_btn_view_tasks">View All Tasks</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_subjects">Subjects</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="task_add_header_sub">NEW TASK</string>
+    <string name="task_add_title">Add a Task</string>
+    <string name="task_add_subtitle">Organize your work, step by step.</string>
+    <string name="task_info_card">TASK INFORMATION</string>
+    <string name="task_title_hint_ex">Ex: Math homework</string>
+    <string name="task_desc_hint_ex">Task details...</string>
+    <string name="task_choose_btn">Choose</string>
+    <string name="task_save_button">Add Task</string>
 
     <!-- Filters & Counters -->
     <string name="filter_all">All</string>
@@ -48,8 +59,8 @@
     <string name="subject_add_desc">Organize your courses and classes.</string>
     <string name="subject_info_card">SUBJECT INFORMATION</string>
     <string name="subject_info_subtitle">Course details</string>
-    <string name="subject_name_label">Subject name</string>
-    <string name="subject_code_label">Subject code</string>
+    <string name="subject_name_label">Subject name *</string>
+    <string name="subject_code_label">Subject code *</string>
     <string name="subject_teacher_label">Teacher</string>
     <string name="subject_description_label">Description</string>
     <string name="subject_add_button">Add Subject</string>
@@ -68,10 +79,10 @@
     <string name="add_subject">Add subject</string>
     <string name="task_title_hint">Task title</string>
     <string name="task_description_hint">Task description</string>
-    <string name="task_title_label">Title</string>
+    <string name="task_title_label">Title *</string>
     <string name="task_description_label">Description</string>
-    <string name="subject_label">Subject</string>
-    <string name="due_date_label">Due date</string>
+    <string name="subject_label">Subject *</string>
+    <string name="due_date_label">Due date *</string>
     <string name="priority_label">Priority</string>
     <string name="afficherTask">Display all tasks</string>
 
@@ -90,14 +101,49 @@
     <string name="no_subject">No subject</string>
     <string name="no_description">No description</string>
     <string name="no_tasks">No tasks yet.</string>
+    <string name="focus_title">Focus mode</string>
+    <string name="focus_subtitle">A 25-minute session to help you make progress without distractions.</string>
+    <string name="focus_session_label">FOCUS SESSION</string>
+    <string name="focus_start">Start a focus session</string>
+    <string name="focus_pause">Pause</string>
+    <string name="focus_resume">Resume</string>
+    <string name="focus_reset">Restart</string>
+    <string name="focus_ready_hint">Get settled, then start the timer.</string>
+    <string name="focus_running_hint">Stay focused until the session ends.</string>
+    <string name="focus_complete">Session complete! Nice work.</string>
+    <string name="note_section_title">Study Notes</string>
+    <string name="note_add">Add a note</string>
+    <string name="note_empty">No notes for this subject yet. Add lecture notes or a useful link.</string>
+    <string name="note_add_title">New note</string>
+    <string name="note_title_label">Title *</string>
+    <string name="note_content_label">Note *</string>
+    <string name="note_link_label">Link (optional)</string>
+    <string name="note_save">Save note</string>
+    <string name="note_invalid_url">Enter a valid web address, such as https://example.com</string>
+    <string name="note_saved">Note saved.</string>
+    <string name="note_delete_title">Delete note?</string>
+    <string name="note_delete_message">This note will be permanently deleted.</string>
+    <string name="note_deleted">Note deleted.</string>
+    <string name="note_save_failed">Could not save the note.</string>
+    <string name="required_field">This field is required.</string>
+    <string name="note_edit_title">Edit note</string>
+    <string name="note_update">Update note</string>
+    <string name="note_pin">Pin</string>
+    <string name="note_unpin">Unpin</string>
+    <string name="note_pinned">PINNED</string>
+    <string name="note_attachment_select">Attach a photo or PDF</string>
+    <string name="note_attachment_remove">Remove attachment</string>
+    <string name="note_attachment_none">No attachment selected</string>
+    <string name="note_attachment_added">Attached: %1$s</string>
+    <string name="note_attachment_open_error">Could not open this file.</string>
 
     <!-- Login -->
     <string name="login_logo_desc">Application logo</string>
     <string name="login_welcome">Welcome back</string>
     <string name="login_subtitle">Sign in to continue</string>
     <string name="login_card_title">Login</string>
-    <string name="login_email_label">Email address</string>
-    <string name="login_password_label">Password</string>
+    <string name="login_email_label">Email address *</string>
+    <string name="login_password_label">Password *</string>
     <string name="login_forgot">Forgot password?</string>
     <string name="login_button">Sign in</string>
     <string name="login_new_here">New here?</string>
@@ -107,9 +153,11 @@
 
     <!-- Register -->
     <string name="register_title">Create an account</string>
-    <string name="register_nom_label">Last name</string>
-    <string name="register_prenom_label">First name</string>
-    <string name="register_confirm_label">Confirm password</string>
+    <string name="register_nom_label">Last name *</string>
+    <string name="register_prenom_label">First name *</string>
+    <string name="register_confirm_label">Confirm password *</string>
+    <string name="register_email_label">Email address *</string>
+    <string name="register_password_label">Password *</string>
     <string name="register_button">Sign up</string>
     <string name="register_already_account">I already have an account</string>
 

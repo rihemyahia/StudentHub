@@ -34,9 +34,9 @@ public class RegisterActivity extends AppCompatActivity {
         btnRegister.setOnClickListener(v -> {
             String nom     = etNom.getText().toString().trim();
             String prenom  = etPrenom.getText().toString().trim();
-            String mail    = etEmail.getText().toString().trim();
-            String pass    = etPassword.getText().toString().trim();
-            String confirm = etConfirm.getText().toString().trim();
+            String mail    = etEmail.getText().toString().trim().toLowerCase(java.util.Locale.ROOT);
+            String pass    = etPassword.getText().toString();
+            String confirm = etConfirm.getText().toString();
 
             if (nom.isEmpty() || prenom.isEmpty() || mail.isEmpty()
                     || pass.isEmpty() || confirm.isEmpty()) {

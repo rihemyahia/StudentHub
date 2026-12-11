@@ -16,7 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 
 import java.util.ArrayList;
 
@@ -24,7 +24,7 @@ public class TasksActivity extends AppCompatActivity {
 
     private RecyclerView recyclerTasks;
     private View tvEmpty;
-    private FloatingActionButton fabAddTask;
+    private ExtendedFloatingActionButton fabAddTask;
     private Spinner spFilterStatus, spFilterSubject;
     private TextView tvCounterTodo, tvCounterProgress, tvCounterDone;
 
@@ -58,6 +58,9 @@ public class TasksActivity extends AppCompatActivity {
         // 2. Init persistance
         taskPersistant = new TaskPersistant(this);
         subjectsPersistant = new SubjectsPersistant(this);
+
+        // Setup Bottom Navigation Bar
+        NavigationHelper.setupBottomNav(this, R.id.nav_tasks, userId);
 
         // 3. Init vues
         recyclerTasks = findViewById(R.id.recyclerTasks);

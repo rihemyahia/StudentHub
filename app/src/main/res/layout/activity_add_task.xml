@@ -28,7 +28,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="NOUVELLE TÂCHE"
+                    android:text="@string/task_add_header_sub"
                     android:textColor="#FFB74D"
                     android:textSize="12sp"
                     android:textStyle="bold"
@@ -38,7 +38,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:text="Ajouter une tâche"
+                    android:text="@string/task_add_title"
                     android:textColor="#FFFFFF"
                     android:textSize="28sp"
                     android:textStyle="bold" />
@@ -47,7 +47,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="Organisez votre travail, une étape à la fois."
+                    android:text="@string/task_add_subtitle"
                     android:textColor="#DDE2F8"
                     android:textSize="14sp" />
 
@@ -80,7 +80,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="INFORMATIONS DE LA TÂCHE"
+                        android:text="@string/task_info_card"
                         android:textColor="@color/sh_primary"
                         android:textSize="11sp"
                         android:textStyle="bold"
@@ -91,7 +91,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Titre de la tâche"
+                        android:text="@string/task_title_label"
                         android:textColor="@color/sh_ink"
                         android:textStyle="bold"
                         android:textSize="14sp"
@@ -113,7 +113,7 @@
                             android:id="@+id/etTaskTitle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:hint="Ex: Devoir de Mathématiques"
+                            android:hint="@string/task_title_hint_ex"
                             android:inputType="textCapSentences"
                             android:textColor="@color/sh_ink"
                             android:textSize="15sp" />
@@ -123,7 +123,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Description"
+                        android:text="@string/task_description_label"
                         android:textColor="@color/sh_ink"
                         android:textStyle="bold"
                         android:textSize="14sp"
@@ -145,7 +145,7 @@
                             android:id="@+id/etTaskDescription"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:hint="Détails de la tâche..."
+                            android:hint="@string/task_desc_hint_ex"
                             android:inputType="textCapSentences|textMultiLine"
                             android:minLines="3"
                             android:gravity="top"
@@ -157,7 +157,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Matière"
+                        android:text="@string/subject_label"
                         android:textColor="@color/sh_ink"
                         android:textStyle="bold"
                         android:textSize="14sp"
@@ -184,7 +184,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Priorité"
+                        android:text="@string/priority_label"
                         android:textColor="@color/sh_ink"
                         android:textStyle="bold"
                         android:textSize="14sp"
@@ -211,7 +211,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Date limite"
+                        android:text="@string/due_date_label"
                         android:textColor="@color/sh_ink"
                         android:textStyle="bold"
                         android:textSize="14sp"
@@ -230,7 +230,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Aucune date sélectionnée"
+                            android:text="@string/no_date_selected"
                             android:textColor="@color/sh_ink_soft"
                             android:textSize="14sp" />
 
@@ -241,7 +241,7 @@
                             android:layout_height="42dp"
                             android:insetTop="0dp"
                             android:insetBottom="0dp"
-                            android:text="Choisir"
+                            android:text="@string/task_choose_btn"
                             android:textAllCaps="false"
                             android:textColor="@color/sh_primary"
                             android:textSize="13sp"
@@ -262,7 +262,7 @@
                 android:layout_marginTop="28dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:text="Ajouter la tâche"
+                android:text="@string/add_task"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="16sp"

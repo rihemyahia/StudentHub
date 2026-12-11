@@ -1,6 +1,7 @@
 package com.example.spoonful;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.view.LayoutInflater;
@@ -68,12 +69,14 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         }
 
         // Priorité
-        holder.tvPriority.setText(task.getPriority());
-        holder.tvPriority.setBackgroundColor(getPriorityColor(task.getPriority()));
+        holder.tvPriority.setText(task.getLocalizedPriority(context));
+        holder.tvPriority.setBackgroundTintList(ColorStateList.valueOf(getPriorityColor(task.getPriority())));
+        holder.tvPriority.setTextColor(Color.WHITE);
 
         // Statut
-        holder.tvStatus.setText(task.getStatus());
-        holder.tvStatus.setBackgroundColor(getStatusColor(task.getStatus()));
+        holder.tvStatus.setText(task.getLocalizedStatus(context));
+        holder.tvStatus.setBackgroundTintList(ColorStateList.valueOf(getStatusColor(task.getStatus())));
+        holder.tvStatus.setTextColor(Color.WHITE);
 
         // Tâche terminée → barrée + alpha
         if (estTerminee(task.getStatus())) {
@@ -123,13 +126,13 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
             case "élevée":
             case "elevee":
             case "high":
-                return Color.parseColor("#E53935");   // rouge
+                return Color.parseColor("#C62828");   // rouge
             case "moyenne":
             case "medium":
-                return Color.parseColor("#FB8C00");   // orange
+                return Color.parseColor("#E65100");   // orange
             case "faible":
             case "low":
-                return Color.parseColor("#43A047");   // vert
+                return Color.parseColor("#2E7D32");   // vert
             default:
                 return Color.GRAY;
         }
@@ -141,15 +144,15 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
             case "terminée":
             case "terminee":
             case "done":
-                return Color.parseColor("#43A047");   // vert
+                return Color.parseColor("#2E7D32");   // vert
             case "en cours":
             case "in progress":
-                return Color.parseColor("#1E88E5");   // bleu
+                return Color.parseColor("#1565C0");   // bleu
             case "à faire":
             case "a faire":
             case "todo":
             default:
-                return Color.parseColor("#757575");   // gris
+                return Color.parseColor("#616161");   // gris
         }
     }
 
